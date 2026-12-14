@@ -54,13 +54,12 @@ object LocalCommandRouter {
                 }
             }
             lower.startsWith("/remind ") -> {
-                // Format: /remind 5 Drink water
                 val parts = raw.removePrefix("/remind ").trim().split(" ", limit = 2)
                 val mins = parts.getOrNull(0)?.toIntOrNull()
                 val msg = parts.getOrNull(1)?.trim()
                 if (mins != null && mins > 0 && !msg.isNullOrBlank()) {
                     scheduleReminder(context, mins, msg)
-                    CommandExecutionResult(true, "Offline Reminder set for $mins min(s): "$msg"")
+                    CommandExecutionResult(true, "Offline Reminder set for $mins min(s): '$msg'")
                 } else {
                     CommandExecutionResult(true, "Usage: /remind <minutes> <message> (Example: /remind 10 Take a break)")
                 }
