@@ -1,9 +1,8 @@
-# AION 8-Part Roadmap
-1. Part 1: Project Foundation, Repo, CI/CD, Docs & Base 7-Screen Compose UI (Current)
-2. Part 2: Native llama.cpp Engine Integration (arm64-v8a)
-3. Part 3: In-App Model Manager, Resumable Downloads & In-App APK Updater
-4. Part 4: Full Streaming AI Chat & Conversation Persistence
-5. Part 5: Long-Term Memory (FTS5) & Personality Engine
-6. Part 6: Offline Voice Assistant (Vosk/Whisper + Piper TTS)
-7. Part 7: Offline Command Center & Local Reminders
-8. Part 8: SAF Backup/Restore, 4GB RAM Tuning & Final Polish
+# AION Implementation Plan
+- [x] Complete Native llama.cpp Engine (ARM64 JNI + CMake)
+- [x] In-App Resumable Model Manager + SHA-256 + Local GGUF SAF Import
+- [x] Streaming AI Chat + Room Conversation Persistence + Auto Chat Templates
+- [x] Long-Term Memory + Auto Extraction + Personal Profile & Personality
+- [x] Offline Voice Studio (STT + TTS)
+- [x] Offline Command Center + Local Reminders
+- [x] Versioned SAF Backup & Restore + In-App GitHub Release Updater

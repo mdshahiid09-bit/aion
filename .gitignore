@@ -8,3 +8,4 @@ app/build/
 *.iml
 .DS_Store
 captures/
+app/src/main/cpp/llama.cpp/

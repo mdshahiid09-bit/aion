@@ -1,1 +1,2 @@
+-keep class com.aion.assistant.core.ai.LlamaNative { *; }
 -keep class com.aion.assistant.** { *; }

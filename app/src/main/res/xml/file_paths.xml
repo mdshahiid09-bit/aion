@@ -2,4 +2,5 @@
 <paths>
     <external-files-path name="updates" path="Download/" />
     <cache-path name="cache_updates" path="updates/" />
+    <files-path name="models" path="models/" />
 </paths>

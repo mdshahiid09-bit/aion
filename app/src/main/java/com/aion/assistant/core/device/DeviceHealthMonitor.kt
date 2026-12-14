@@ -4,6 +4,8 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.BatteryManager
 import android.os.Environment
 import android.os.StatFs
@@ -19,7 +21,9 @@ data class DeviceHealthSnapshot(
     val totalStorageGb: Double,
     val batteryPercent: Int,
     val isCharging: Boolean,
+    val isOnline: Boolean,
     val recommendedTier: String,
+    val cpuCores: Int,
     val currentTimeFormatted: String
 )
 
@@ -44,10 +48,14 @@ object DeviceHealthMonitor {
         val isCharging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
             status == BatteryManager.BATTERY_STATUS_FULL
 
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val caps = cm.getNetworkCapabilities(cm.activeNetwork)
+        val online = caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+
         val tier = when {
-            totalRamMb <= 4500 -> "Tier 1 Safe (0.5B - 1B Q4_K_M)"
-            totalRamMb <= 6500 -> "Tier 2 Balanced (1B - 3B Q4_K_M)"
-            else -> "Tier 3 High-RAM (3B+ Q4_K_M)"
+            totalRamMb <= 4500 -> "Tier 1 Safe (360M - 1B Q4_K_M)"
+            totalRamMb <= 6500 -> "Tier 2 Balanced (1B - 1.5B Q4_K_M)"
+            else -> "Tier 3 High-RAM (1.5B - 3B+ Q4_K_M)"
         }
 
         val timeStr = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date())
@@ -60,7 +68,9 @@ object DeviceHealthMonitor {
             totalStorageGb = totalStorageGb,
             batteryPercent = batteryPct,
             isCharging = isCharging,
+            isOnline = online,
             recommendedTier = tier,
+            cpuCores = Runtime.getRuntime().availableProcessors(),
             currentTimeFormatted = timeStr
         )
     }

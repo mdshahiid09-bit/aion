@@ -1,4 +1,4 @@
 # AION Engineering Rules
-- Offline-first, zero cloud AI APIs, zero fake responses.
+- Zero fake responses, zero placeholders, zero cloud AI APIs.
 - Target baseline: Vivo Y28s 5G (Android 15, 4GB RAM, 128GB storage).
-- Always build Debug + Signed Release APKs via GitHub Actions.
+- Automated CI/CD builds Debug + Signed Release APKs via GitHub Actions.
